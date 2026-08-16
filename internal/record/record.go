@@ -151,7 +151,7 @@ func Split(line string, dialect Dialect) ([]string, error) {
 				continue
 			}
 			inQuotes = !inQuotes
-		case character == dialect.Delimiter:
+		case character == dialect.Delimiter && !inQuotes:
 			fields = append(fields, finish(current.String(), dialect))
 			current.Reset()
 		default:
